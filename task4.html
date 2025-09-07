@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .books {
+            display: flex;
+            gap: 10px;
+        }
+
+        .book {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 140px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .book img {
+            width: 100%;
+            height: auto;
+        }
+
+        .book-title {
+            font-weight: bold;
+            margin: 8px 0 4px;
+        }
+
+        .book-author {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .book-price {
+            margin: 6px 0;
+        }
+
+        .book button {
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .form-container {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 250px;
+            font-size: 14px;
+        }
+
+        .form-container input,
+        .form-container textarea {
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        .form-container textarea {
+            resize: vertical;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .form-container button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            background: #eee;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="books">
+            <div class="book">
+                <img src="https://m.media-amazon.com/images/I/91dOB9d+zsL._UF1000,1000_QL80_.jpg" alt="Book 1">
+                <div class="book-title">Learning JavaScript</div>
+                <div class="book-author">Ethan Brown</div>
+                <div class="book-price">16$</div>
+                <button onclick="selectBook('Learning JavaScript')">Select</button>
+            </div>
+            <div class="book">
+                <img src="https://m.media-amazon.com/images/I/817kywRJjVL._UF1000,1000_QL80_.jpg" alt="Book 2">
+                <div class="book-title">You Don't Know JS: Scope & Closures</div>
+                <div class="book-author">Kyle Simpson</div>
+                <div class="book-price">20$</div>
+                <button onclick="selectBook('You Don\'t Know JS: Scope & Closures')">Select</button>
+            </div>
+            <div class="book">
+                <img src="https://images-eu.ssl-images-amazon.com/images/I/61u7pEHMZUL._AC_UL600_SR600,600_.jpg" alt="Book 3">
+                <div class="book-title">JavaScript and jQuery</div>
+                <div class="book-author">Jon Duckett</div>
+                <div class="book-price">22$</div>
+                <button onclick="selectBook('JavaScript and jQuery')">Select</button>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="orderForm">
+                <label>Book:</label>
+                <input type="text" id="book" name="book" readonly required>
+
+                <label>Quantity:</label>
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+                <label>Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label>Delivery address:</label>
+                <textarea id="address" name="address" rows="2" required></textarea>
+
+                <label>Delivery date:</label>
+                <input type="date" id="date" name="date" required>
+
+                <label>Comment:</label>
+                <textarea id="comment" name="comment" rows="2"></textarea>
+
+                <button type="submit">Buy</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="result" class="result" style="display:none;"></div>
+
+    <script>
+        function selectBook(title) {
+            document.getElementById('book').value = title;
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const book = document.getElementById('book').value;
+            const date = document.getElementById('date').value;
+            const address = document.getElementById('address').value;
+
+            const resultBox = document.getElementById('result');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+                ${name}, Thank you for order.<br>
+                Book "${book}" will be delivered ${date} on address: ${address}.
+            `;
+        });
+    </script>
+
+</body>
+
+</html>

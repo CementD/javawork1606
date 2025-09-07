@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .quiz-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .question {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2e7d32;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-box" id="quizBox">
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "144 ÷ 12?",
+                options: ["11", "12", "14", "10"],
+                correct: 1
+            },
+            {
+                question: "3² + 4²?",
+                options: ["25", "12", "7", "16"],
+                correct: 0
+            },
+            {
+                question: "√81",
+                options: ["8", "9", "10", "6"],
+                correct: 1
+            },
+            {
+                question: "2x + 3 = 11, x = ?",
+                options: ["4", "5", "3", "6"],
+                correct: 0
+            },
+            {
+                question: "Deractive of x²",
+                options: ["x", "2x", "x²", "1"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        const quizBox = document.getElementById('quizBox');
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+
+            quizBox.innerHTML = `
+                <form id="quizForm">
+                    <div class="question">${q.question}</div>
+                    ${q.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="answer" value="${i}" required>
+                            ${opt}
+                        </label>
+                    `).join('')}
+                    <button type="submit">${currentQuestion === questions.length - 1 ? 'Finish' : 'Next'}</button>
+                </form>
+            `;
+
+            document.getElementById('quizForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const selected = +document.querySelector('input[name="answer"]:checked').value;
+                if (selected === q.correct) score++;
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } 
+                else {
+                    showResult();
+                }
+            });
+        }
+
+        function showResult() {
+            quizBox.innerHTML = `
+                <div class="result">
+                    Result: ${score} of ${questions.length} correct answers.
+                 </div>
+            `;
+        }
+
+        loadQuestion();
+    </script>
+</body>
+
+</html>

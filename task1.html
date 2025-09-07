@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .comment {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .comment-header {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: #888;
+            float: right;
+        }
+
+        .comment p {
+            margin-top: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="comments"></div>
+
+    <form id="commentForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required placeholder="Введите ваше имя">
+
+        <label for="message">Message:</label>
+        <textarea id="message" rows="4" required placeholder="Введите сообщение"></textarea>
+
+        <button type="submit">Add comment</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('commentForm');
+        const commentsContainer = document.getElementById('comments');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (name && message) {
+                const now = new Date();
+                const timeString = now.toLocaleString();
+
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment';
+
+                commentDiv.innerHTML = `
+                    <div class="comment-header">
+                        ${name}
+                        <span class="comment-time">${timeString}</span>
+                    </div>
+                    <p>${message}</p>
+                `;
+
+                commentsContainer.appendChild(commentDiv);
+
+                form.reset();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

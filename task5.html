@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f4;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        select,
+        input[type="text"] {
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 8px 14px;
+            font-size: 14px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .student-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .table {
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="row">
+        <label>Group:</label>
+        <select id="groupSelect">
+            <option value="Group A">Group A</option>
+            <option value="Group B">Group B</option>
+            <option value="Group C">Group C</option>
+        </select>
+
+        <label>Pair:</label>
+        <select id="lessonSelect"></select>
+
+        <button onclick="selectLesson()">Select</button>
+    </div>
+
+    <div id="formContainer"></div>
+
+    <script>
+        const students = ['Student 1', 'Student 2', 'Student 3', 'Student 4'];
+        const attendanceData = {};
+
+        const lessonSelect = document.getElementById("lessonSelect");
+        for (let i = 1; i <= 5; i++) {
+            const opt = document.createElement("option");
+            opt.value = i;
+            opt.textContent = i;
+            lessonSelect.appendChild(opt);
+        }
+
+        function selectLesson() {
+            const group = document.getElementById('groupSelect').value;
+            const lesson = document.getElementById('lessonSelect').value;
+            const key = `${group}_${lesson}`;
+            const container = document.getElementById('formContainer');
+
+            if (attendanceData[key]) {
+                const data = attendanceData[key];
+                container.innerHTML = `
+                    <div class="label">Topic:</div>
+                    <div>${data.topic}</div>
+                    <div class="label">Presented:</div>
+                    <div class="table">
+                        ${students.map(s => `
+                            <div class="student-row">
+                                <span>${s}</span>
+                                <span>${data.attendance[s] ? 'Presence' : 'Absent'}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="label">Topic::</div>
+                    <input type="text" id="topicInput" placeholder="Enter topic" required>
+                    <div class="label">Check the presence:</div>
+                    <div class="table">
+                        ${students.map((s, i) => `
+                            <div class="student-row">
+                                <span>${s}</span>
+                                <input type="checkbox" id="student_${i}">
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button onclick="saveAttendance()">Save</button>
+                `;
+            }
+        }
+
+        function saveAttendance() {
+            const group = document.getElementById('groupSelect').value;
+            const lesson = document.getElementById('lessonSelect').value;
+            const topic = document.getElementById('topicInput').value.trim();
+            const key = `${group}_${lesson}`;
+
+            if (!topic) {
+                alert('Enter the topic.');
+                return;
+            }
+
+            const record = {
+                topic: topic,
+                attendance: {}
+            };
+
+            students.forEach((s, i) => {
+                const present = document.getElementById(`student_${i}`).checked;
+                record.attendance[s] = present;
+            });
+
+            attendanceData[key] = record;
+            selectLesson();
+        }
+    </script>
+</body>
+
+</html>

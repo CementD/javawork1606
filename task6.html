@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .panel {
+            background: #fdf3e7;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        select,
+        input[type="date"] {
+            padding: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 6px 14px;
+            font-size: 14px;
+            background: #bbb;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #999;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .seat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .summary {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="panel">
+        <div class="row">
+            <label>Direction:</label>
+            <select id="direction">
+                <option value="Odessa - Lviv">Odessa - Lviv</option>
+                <option value="Lviv - Kyiv">Lviv - Kyiv</option>
+                <option value="Kyiv - Kharkiv">Kyiv - Kharkiv</option>
+            </select>
+
+            <label>Date:</label>
+            <input type="date" id="travelDate" value="2025-08-04">
+
+            <button onclick="showSeats()">Search</button>
+        </div>
+
+        <div id="seatsContainer"></div>
+    </div>
+
+    <div class="panel">
+        <h3>My tickets:</h3>
+        <table id="ticketTable">
+            <tr>
+                <th>Direction</th>
+                <th>Date</th>
+                <th>Seat</th>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        const PRICE_PER_SEAT = 12;
+        const totalSeats = 28;
+        const bookedTickets = [];
+
+        function showSeats() {
+            const container = document.getElementById('seatsContainer');
+            const direction = document.getElementById('direction').value;
+            const date = document.getElementById('travelDate').value;
+
+            container.innerHTML = '';
+
+            const seatHTML = Array.from({ length: totalSeats }, (_, i) => {
+                return `
+                    <label class="seat">
+                        <input type="checkbox" value="${i + 1}">
+                        ${i + 1}
+                    </label>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="seats">${seatHTML}</div>
+                <div class="summary" id="totalPrice">Total price: 0$</div>
+                <button onclick="bookTickets()">Book</button>
+            `;
+
+            const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', updateTotalPrice);
+            });
+        }
+
+        function updateTotalPrice() {
+            const container = document.getElementById('seatsContainer');
+            const selected = container.querySelectorAll('input[type="checkbox"]:checked');
+            const total = selected.length * PRICE_PER_SEAT;
+            document.getElementById('totalPrice').innerText = `Total price: ${total}$`;
+        }
+
+        function bookTickets() {
+            const direction = document.getElementById('direction').value;
+            const date = document.getElementById('travelDate').value;
+            const container = document.getElementById('seatsContainer');
+            const selected = container.querySelectorAll('input[type="checkbox"]:checked');
+            const table = document.getElementById('ticketTable');
+
+            selected.forEach(cb => {
+                const seatNum = cb.value;
+                bookedTickets.push({ direction, date, seat: seatNum });
+
+                const row = table.insertRow();
+                row.innerHTML = `
+                    <td>${direction}</td>
+                     <td>${date}</td>
+                    <td>${seatNum}</td>
+                `;
+            });
+
+            container.innerHTML = '';
+        }
+    </script>
+
+</body>
+
+</html>
